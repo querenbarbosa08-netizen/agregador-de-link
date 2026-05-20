@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 500;
+}
+
+body {
+    height: 100%;
+    height: 100dvh;
+    background-image: url('../assets/annie-spratt-X4l3CjcDvic-unsplash.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main {
+    width: 300px;
+    padding: 4.75em 1rem 1rem 1rem;
+    border: 1px solid #fafafa08;
+    background-image: linear-gradient(#686868, #cdc8ce);
+    backdrop-filter: blur(2px);
+    position: relative;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    h1 {
+        text-align: center;
+    }
+
+    p {
+        text-align: center;
+    }
+
+    .foto {
+        width: 120px;
+        height: 120px;
+        background-color: rgb(192, 21, 214);
+        border-radius: 50%;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        .frente,
+
+        verso {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 50;
+            overflow: hidden;
+            backface-visibility: hidden;
+            transition: transform 300ms ease;
+
+            img {
+                width: 100%;
+                display: block;
+            }
+        }
+
+        .frente {
+            z-index: 2;
+
+        }
+
+        &:hover {
+            .frente {
+                transform: rotatey(180deg);
+            }
+
+            .verso {
+                transform: rotatey(360deg);
+            }
+        }
+    }
+
+    ul {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        li {
+            list-style-type: none;
+
+            a {
+                width: 100%;
+                height: 2rem;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: .5rem;
+                border: 1px solid rgb(65, 0, 73);
+                border-radius: .5rem;
+                border-color: #5e5d5e;
+                color: rgb(53, 1, 59);
+                text-decoration: none;
+                transition: 300ms;
+
+                i {
+                    color: #9502b3cb;
+                }
+
+                &:hover {
+                    transform: scale(1.05);
+                    background-color: #5e5d5e;
+                }
+            }
+        }
+    }
+}
