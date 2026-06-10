@@ -7,6 +7,24 @@
     font-family: "Inter", sans-serif;
 }
 
+: :root {
+    --cor-texto: #fafafa --bg-imagem:url('../assets/annie-spratt-X4l3CjcDvic-unsplash.jpg') --main-border: 1px solid #fafafa08;
+    --main-bg: linear-gradient(#686868, #cdc8ce) --link-borderr: rgb(160, 0, 165);
+    --link-bg: #fff;
+    --link-texto:
+        --link-bg-hover: #9502b3cb;
+    --btn-troca-bg: #5e5d5e;
+}
+
+body.light {
+    --cor-texto: #lalala --bg-imagem:url('../assets/annie-spratt-X4l3CjcDvic-unsplash.jpg') --main-border: 1px solid #fafafa08;
+    --main-bg: linear-gradient(#686868, #cdc8ce) --link-border: rgb(160, 0, 165);
+    --link-bg: #fff;
+    --link-texto:
+        --link-bg-hover: #9502b3cb;
+    --btn-troca-bg: #b903b9;
+}
+
 
 h1,
 h2,
@@ -18,8 +36,7 @@ h4 {
 body {
     height: 100%;
     height: 100dvh;
-    background-image: url('../assets/annie-spratt-X4l3CjcDvic-unsplash.jpg');
-    background-size: cover;
+    background-image: var(--bg-imagem) background-size: cover;
     background-position: center;
     display: flex;
     justify-content: center;
@@ -29,9 +46,7 @@ body {
 main {
     width: 300px;
     padding: 4.75em 1rem 1rem 1rem;
-    border: 1px solid #fafafa08;
-    background-image: linear-gradient(#686868, #cdc8ce);
-    backdrop-filter: blur(2px);
+    border: var (--main-border) background-image: var(--main-bg) backdrop-filter: blur(2px);
     position: relative;
     border-radius: 1rem;
     display: flex;
@@ -49,7 +64,6 @@ main {
     .foto {
         width: 120px;
         height: 120px;
-        background-color: rgb(192, 21, 214);
         border-radius: 50%;
         position: absolute;
         top: 0;
@@ -107,10 +121,9 @@ main {
                 justify-content: center;
                 align-items: center;
                 gap: .5rem;
-                border: 1px solid rgb(65, 0, 73);
-                border-radius: .5rem;
-                border-color: #5e5d5e;
-                color: rgb(53, 1, 59);
+                border: linear-gradient(#6d037a, #cdc8ce) border-radius: .5rem;
+                background-color: rgb(202, 200, 202);
+                colo: #fff;
                 text-decoration: none;
                 transition: 300ms;
 
@@ -124,5 +137,23 @@ main {
                 }
             }
         }
+    }
+}
+
+#trocaTema {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: var(--btn-troca-bg);
+    background-color: var(--btn-troca-bg);
+    color: var(--cor-texto);
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    cursor: pointer;
+    transition: 300ms all;
+
+    &:hover {
+        transform: scale(1.1);
     }
 }
